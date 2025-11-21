@@ -1,0 +1,89 @@
+# config/system.yaml
+# 踝关节外骨骼系统配置文件
+
+# 模型配置
+model:
+  # Qwen2.5-Omni模型路径（修改为实际路径）
+  qwen_path: "/path/to/Qwen2_5-Omni-3B"
+  
+  # 运行设备: cuda, cpu, auto
+  device: "cuda"
+  
+  # 是否使用大模型
+  use_llm: true
+
+# 视觉配置
+vision:
+  # 摄像头ID（0为默认摄像头）
+  camera_id: 0
+  
+  # 目标帧率
+  fps: 5.0
+  
+  # 图像裁剪比例（裁掉上部分）
+  crop_ratio: 0.3
+  
+  # 缩放后的尺寸 [width, height]
+  resize_shape: [640, 480]
+
+# 传感器配置
+sensors:
+  # IMU配置
+  imu:
+    port: "/dev/ttyUSB0"
+    baudrate: 115200
+    sample_rate: 100  # Hz
+  
+  # 力传感器配置
+  force:
+    port: "/dev/ttyUSB1"
+    baudrate: 115200
+    sample_rate: 100  # Hz
+  
+  # sEMG配置
+  emg:
+    port: "/dev/ttyUSB2"
+    baudrate: 115200
+    sample_rate: 1000  # Hz
+    channels: 4
+
+# 控制配置
+control:
+  # 控制频率
+  frequency: 100  # Hz
+  
+  # 力矩限制 [Nm]
+  torque_limit: 50.0
+  
+  # 速度限制 [rad/s]
+  velocity_limit: 10.0
+  
+  # 力矩平滑因子 [0, 1]
+  smoothing_factor: 0.3
+  
+  # 安全配置
+  safety:
+    # 急停力矩阈值
+    emergency_torque: 60.0
+    
+    # 异常检测超时 [s]
+    timeout: 1.0
+
+# 通信配置
+communication:
+  # 下位机通信
+  exo_board:
+    port: "/dev/ttyACM0"
+    baudrate: 921600
+    protocol: "serial"  # serial 或 can
+
+# 数据记录配置
+logging:
+  # 是否启用数据记录
+  enabled: true
+  
+  # 数据保存路径
+  save_dir: "data/recordings"
+  
+  # 记录频率 [Hz]
+  frequency: 100

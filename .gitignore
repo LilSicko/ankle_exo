@@ -1,0 +1,94 @@
+# .gitignore
+# 踝关节外骨骼项目
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# 虚拟环境
+venv/
+ENV/
+env/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb
+
+# 模型文件（太大不上传）
+*.pth
+*.pt
+*.ckpt
+*.bin
+*.safetensors
+models/weights/
+models/checkpoints/
+
+# 数据文件
+data/
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+
+# 日志文件
+logs/
+*.log
+
+# 配置文件（可能包含敏感信息）
+config/local.yaml
+config/private.yaml
+
+# 测试覆盖率
+.coverage
+htmlcov/
+.pytest_cache/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 临时文件
+*.tmp
+*.bak
+*.swp
+tmp/
+temp/
+
+# 录制的数据
+recordings/
+*.mp4
+*.avi
+
+# C/C++ 编译文件（如果有固件代码）
+*.o
+*.obj
+*.exe
+*.out
+*.app
